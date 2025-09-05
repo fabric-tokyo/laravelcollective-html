@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Session\Store;
 use Mockery as m;
 
+#[\AllowDynamicProperties]
 class FormBuilderTest extends PHPUnit\Framework\TestCase
 {
     /**

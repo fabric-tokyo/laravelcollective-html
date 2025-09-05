@@ -14,6 +14,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Traits\Macroable;
 
+#[\AllowDynamicProperties]
 class FormBuilder
 {
     use Macroable, Componentable {
@@ -116,7 +117,7 @@ class FormBuilder
      * @param  string                                     $csrfToken
      * @param  Request                                    $request
      */
-    public function __construct(HtmlBuilder $html, UrlGenerator $url, Factory $view, $csrfToken, Request $request = null)
+    public function __construct(HtmlBuilder $html, UrlGenerator $url, Factory $view, $csrfToken, ?Request $request = null)
     {
         $this->url = $url;
         $this->html = $html;
@@ -718,7 +719,8 @@ class FormBuilder
         $months = [];
 
         foreach (range(1, 12) as $month) {
-            $months[$month] = strftime($format, mktime(0, 0, 0, $month, 1));
+            $date = DateTime::createFromFormat('n', $month);
+            $months[$month] = $date->format($format === '%B' ? 'F' : $format);
         }
 
         return $this->select($name, $months, $selected, $options);
